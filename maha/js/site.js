@@ -43,13 +43,12 @@ const split = h => { const t = h.textContent; h.tabIndex = -1; h.innerHTML = t.s
 $$('.page h1').forEach(split);
 
 /* theme */
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const isDark = () => root.dataset.theme === 'dark';
 $('#theme').onclick = () => {
   const flip = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('maha-theme', root.dataset.theme); } catch (e) {} C && C.theme(); };
   flip();
 };
 new MutationObserver(() => C && C.theme()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => C && C.theme());
 
 /* pages */
 const names = $$('.page').map(p => p.id.slice(2)), bar = $('.bar');
