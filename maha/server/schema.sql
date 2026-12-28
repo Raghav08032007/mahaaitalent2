@@ -1,0 +1,39 @@
+CREATE DATABASE IF NOT EXISTS maha_talent CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE maha_talent;
+
+CREATE TABLE IF NOT EXISTS leads (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  need VARCHAR(80) NOT NULL, sector VARCHAR(80) NOT NULL,
+  role VARCHAR(160), location VARCHAR(160),
+  name VARCHAR(120) NOT NULL, company VARCHAR(160) NOT NULL,
+  email VARCHAR(254) NOT NULL, country VARCHAR(80) NOT NULL,
+  message TEXT, source VARCHAR(60),
+  status ENUM('new','contacted','qualified','shortlist','won','lost') NOT NULL DEFAULT 'new',
+  reached TINYINT UNSIGNED NOT NULL DEFAULT 0,       -- furthest step: 0 new ... 4 won
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX (status, created_at)
+);
+
+-- every step and note, so the conversion history is never lost
+CREATE TABLE IF NOT EXISTS lead_events (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  lead_id INT UNSIGNED NOT NULL,
+  kind ENUM('created','moved','note') NOT NULL,
+  detail TEXT, by_user VARCHAR(60),
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(60) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

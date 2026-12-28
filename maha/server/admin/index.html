@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Maha leads admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.2.8/wdth.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<main id="signin" hidden><form id="login"><svg class="mark" viewBox="296 130 432 470" aria-hidden="true"></svg><h1>Sign in to your leads</h1>
+  <label for="u">Username</label><input id="u" name="username" autocomplete="username" autocapitalize="none" required>
+  <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+  <p class="err" role="alert"></p><button class="btn">Sign in</button></form></main>
+<div id="app" hidden>
+  <aside><a class="brand" href="#pipeline"><svg class="mark" viewBox="296 130 432 470" aria-hidden="true"></svg><span>Maha <b>AI</b> Talent</span></a>
+    <nav aria-label="Admin"><a href="#pipeline">Pipeline</a><a href="#conversion">Conversion</a><a href="#list">All leads</a></nav>
+    <p id="who"></p><button id="out" class="quiet">Sign out</button></aside>
+  <main><header><h1 id="title"></h1><div class="tools"><label class="sr" for="find">Search leads</label><input id="find" type="search" placeholder="Search name, company or role"><label class="sr" for="when">Period</label><select id="when"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div></header>
+    <p id="note" class="note" hidden></p><section id="view"></section></main>
+</div>
+<dialog id="lead" aria-labelledby="l-name"></dialog><div id="toast" role="status"></div>
+<script src="admin.js"></script></body></html>
