@@ -1,5 +1,7 @@
 .env
 **/.env
+.vercel
+**/.vercel
 __pycache__/
 *.py[cod]
 .venv/
