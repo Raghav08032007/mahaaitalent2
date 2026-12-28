@@ -37,7 +37,7 @@ window.Crowd = (() => {
       d=q-vec2(a*(.36+.12*sin(uT*.13+2.)),.16+.12*cos(uT*.19+1.))+uPtr*.04;c=mix(c,uC[1],s*exp(-dot(d,d)*4.6));
       d=q-vec2(a*(.98+.08*cos(uT*.15)),.12+.14*sin(uT*.23))-uPtr*.03;c=mix(c,uC[2],s*exp(-dot(d,d)*3.6));
       return c;}
-    float veil(){vec2 p=gl_FragCoord.xy/uRes;return mix(1.-smoothstep(.38,.54,p.x),smoothstep(.56,.7,p.y),uTall);}`;
+    float veil(){vec2 p=gl_FragCoord.xy/uRes;return mix(1.-smoothstep(.44,.60,p.x),smoothstep(.56,.7,p.y),uTall);}`;
   const sky = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, vertexShader: 'void main(){gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: BG + 'void main(){gl_FragColor=vec4(bg(),1.);}' }));
   sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
 
